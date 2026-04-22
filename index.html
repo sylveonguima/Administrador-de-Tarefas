@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do-List</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Lista de Tarefas</h1>
+        <nav>
+            <!-- Links de navegação corrigidos com as âncoras -->
+             <a href="#inicio">Inicio</a>
+             <a href="#listaTarefa">Tarefas</a>
+             <a href="#contato">Contato</a>
+        </nav>
+    </header>
+
+    <div id="inicio" class="container">
+        <h2>Adicionar nova tarefa</h2>
+        <div>
+            <!-- input:text#tarefaInput -->
+            <input type="text" placeholder="Digite uma tarefa" id="tarefaInput">
+            <button onclick="adicionarTarefa()">Adicionar</button>
+        </div>
+
+        <ul id="listaTarefas"></ul>
+    </div>
+    <footer id="Contato">
+        <p>&copy; 2026 SENAI. Todos os direitos reservados.</p>
+    </footer>
+    <script src="./style.js"></script>
+    <script>
+        let tarefas = [];
+
+        function adicionarTarefa(){
+            const input = document.getElementById('tarefaInput');
+            const tarefa = input.value.trim(); // remove espaço desnecessários
+            if(tarefa){
+                tarefas.push(tarefa);
+                input.value = '';
+                atualizarLista(); // função que ainda vamos criar
+            }
+        }
+
+        function removerTarefa(index){
+            tarefas.splice(index, 1);
+            atualizarLista(); // função que ainda vamos criar
+        }
+
+        function atualizarLista(){
+            const lista = document.getElementById('listaTarefas');
+            lista.innerHTML = '';
+            tarefas.forEach((tarefa, index) => {
+                const li = document.createElement('li');
+                li.innerHTML=`${tarefa} <button onclick="removerTarefa(${index})">Remover</button> <button onclick="editarTarefa(${index})">Editar</button>`;
+                lista.appendChild(li);
+            });
+        }
+
+        function editarTarefa(index){
+            tarefas[index] = prompt("Edite a Tarefa:", tarefas[index]);
+            atualizarLista();
+        }
+    </script>
+</body>
+</html>
